@@ -107,20 +107,8 @@ public class SaveFormInstanceMVCActionCommandTest {
 				_group.getGroupId()));
 	}
 
-	private void _saveFormInstance(String storageType) throws Exception {
-		ReflectionTestUtil.invoke(
-			_mvcActionCommand, "doService",
-			new Class<?>[] {
-				ActionRequest.class, ActionResponse.class,
-				LiferayPortletURL.class
-			},
-			_getMockLiferayPortletActionRequest(storageType),
-			new MockLiferayPortletActionResponse(),
-			new MockLiferayPortletURL());
-	}
-
 	private MockLiferayPortletActionRequest _getMockLiferayPortletActionRequest(
-		String storageType)
+			String storageType)
 		throws Exception {
 
 		MockLiferayPortletActionRequest mockLiferayPortletActionRequest =
@@ -292,6 +280,18 @@ public class SaveFormInstanceMVCActionCommandTest {
 											JSONUtil.putAll(storageType)
 										))))))))
 		).toString();
+	}
+
+	private void _saveFormInstance(String storageType) throws Exception {
+		ReflectionTestUtil.invoke(
+			_mvcActionCommand, "doService",
+			new Class<?>[] {
+				ActionRequest.class, ActionResponse.class,
+				LiferayPortletURL.class
+			},
+			_getMockLiferayPortletActionRequest(storageType),
+			new MockLiferayPortletActionResponse(),
+			new MockLiferayPortletURL());
 	}
 
 	@Inject
