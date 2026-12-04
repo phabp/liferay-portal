@@ -420,6 +420,8 @@ public class DataDefinitionResourceImpl extends BaseDataDefinitionResourceImpl {
 			};
 		}
 
+		List<DDMStructure> ddmStructures = null;
+
 		if (Validator.isNull(keywords)) {
 			ddmStructures = _ddmStructureLocalService.getStructures(
 				siteId,
