@@ -79,54 +79,16 @@ public class FormRecordResourceTest extends BaseFormRecordResourceTestCase {
 		super.testPostFormFormRecord();
 
 		_testPostFormFormRecordWithNondefaultLocale();
+		_testPostFormFormRecordWithRequireCaptcha();
+		_testPostFormFormRecordWithExpiredFormInstance();
 	}
 
+	@Override
 	@Test
-	public void testPostFormFormRecordWithExpiredFormInstance()
-		throws Exception {
+	public void testPutFormRecord() throws Exception {
+		super.testPutFormRecord();
 
-		_expireDDMFormInstance(_ddmFormInstance);
-
-		AssertUtils.assertFailure(
-			Problem.ProblemException.class, "This form is no longer available.",
-			() -> formRecordResource.postFormFormRecord(
-				_ddmFormInstance.getFormInstanceId(), randomFormRecord()));
-	}
-
-	@Test
-	public void testPostFormFormRecordWithRequireCaptcha() throws Exception {
-		FormRecord formRecord1 = randomFormRecord();
-
-		formRecord1.setDraft(false);
-
-		try (LogCapture logCapture = LoggerTestUtil.configureLog4JLogger(
-				"com.liferay.captcha.simplecaptcha.SimpleCaptchaImpl",
-				LoggerTestUtil.ERROR)) {
-
-			AssertUtils.assertFailure(
-				Problem.ProblemException.class, "The captcha value is invalid.",
-				() -> formRecordResource.postFormFormRecord(
-					_ddmFormInstance.getFormInstanceId(), formRecord1));
-		}
-
-		formRecord1.setDraft(true);
-
-		FormRecord formRecord2 = formRecordResource.postFormFormRecord(
-			_ddmFormInstance.getFormInstanceId(), formRecord1);
-
-		Assert.assertTrue(formRecord2.getDraft());
-	}
-
-	@Test
-	public void testPutFormRecordWithExpiredFormInstance() throws Exception {
-		FormRecord formRecord = _addFormRecord(randomFormRecord());
-
-		_expireDDMFormInstance(_ddmFormInstance);
-
-		AssertUtils.assertFailure(
-			Problem.ProblemException.class, "This form is no longer available.",
-			() -> formRecordResource.putFormRecord(
-				formRecord.getId(), randomFormRecord()));
+		_testPutFormRecordWithExpiredFormInstance();
 	}
 
 	@Override
@@ -254,6 +216,17 @@ public class FormRecordResourceTest extends BaseFormRecordResourceTestCase {
 		_ddmFormInstanceLocalService.updateDDMFormInstance(ddmFormInstance);
 	}
 
+	private void _testPostFormFormRecordWithExpiredFormInstance()
+		throws Exception {
+
+		_expireDDMFormInstance(_ddmFormInstance);
+
+		AssertUtils.assertFailure(
+			Problem.ProblemException.class, "This form is no longer available.",
+			() -> formRecordResource.postFormFormRecord(
+				_ddmFormInstance.getFormInstanceId(), randomFormRecord()));
+	}
+
 	private void _testPostFormFormRecordWithNondefaultLocale()
 		throws Exception {
 
@@ -368,6 +341,40 @@ public class FormRecordResourceTest extends BaseFormRecordResourceTestCase {
 		DDMFormValues ddmFormValues = ddmFormInstanceRecord.getDDMFormValues();
 
 		Assert.assertEquals(LocaleUtil.SPAIN, ddmFormValues.getDefaultLocale());
+	}
+
+	private void _testPostFormFormRecordWithRequireCaptcha() throws Exception {
+		FormRecord formRecord1 = randomFormRecord();
+
+		formRecord1.setDraft(false);
+
+		try (LogCapture logCapture = LoggerTestUtil.configureLog4JLogger(
+				"com.liferay.captcha.simplecaptcha.SimpleCaptchaImpl",
+				LoggerTestUtil.ERROR)) {
+
+			AssertUtils.assertFailure(
+				Problem.ProblemException.class, "The captcha value is invalid.",
+				() -> formRecordResource.postFormFormRecord(
+					_ddmFormInstance.getFormInstanceId(), formRecord1));
+		}
+
+		formRecord1.setDraft(true);
+
+		FormRecord formRecord2 = formRecordResource.postFormFormRecord(
+			_ddmFormInstance.getFormInstanceId(), formRecord1);
+
+		Assert.assertTrue(formRecord2.getDraft());
+	}
+
+	private void _testPutFormRecordWithExpiredFormInstance() throws Exception {
+		FormRecord formRecord = _addFormRecord(randomFormRecord());
+
+		_expireDDMFormInstance(_ddmFormInstance);
+
+		AssertUtils.assertFailure(
+			Problem.ProblemException.class, "This form is no longer available.",
+			() -> formRecordResource.putFormRecord(
+				formRecord.getId(), randomFormRecord()));
 	}
 
 	private DDMFormInstance _ddmFormInstance;

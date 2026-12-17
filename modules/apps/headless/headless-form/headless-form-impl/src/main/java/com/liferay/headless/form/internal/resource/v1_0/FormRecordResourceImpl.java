@@ -122,7 +122,6 @@ public class FormRecordResourceImpl extends BaseFormRecordResourceImpl {
 			_ddmFormInstanceService.getFormInstance(formId);
 
 		_validateExpirationStatus(ddmFormInstance);
-
 		_validateCaptcha(ddmFormInstance, formRecord.getDraft());
 
 		DDMFormValues ddmFormValues = DDMFormValuesUtil.createDDMFormValues(
@@ -152,7 +151,6 @@ public class FormRecordResourceImpl extends BaseFormRecordResourceImpl {
 			ddmFormInstanceRecord.getFormInstance();
 
 		_validateExpirationStatus(ddmFormInstance);
-
 		_validateCaptcha(ddmFormInstance, formRecord.getDraft());
 
 		DDMFormValues ddmFormValues = DDMFormValuesUtil.createDDMFormValues(
@@ -292,7 +290,6 @@ public class FormRecordResourceImpl extends BaseFormRecordResourceImpl {
 
 		LocalDate localDate = DateParameterUtil.getLocalDate(
 			ddmFormInstanceSettings.expirationDate());
-
 		TimeZone timeZone = contextUser.getTimeZone();
 
 		if (!localDate.isAfter(LocalDate.now(timeZone.toZoneId()))) {
